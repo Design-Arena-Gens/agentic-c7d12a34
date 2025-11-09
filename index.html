@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Песня о Мечтах</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        .author {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .lyrics {
+            line-height: 2;
+            font-size: 1.2em;
+            text-align: center;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .verse {
+            margin-bottom: 30px;
+        }
+
+        .chorus {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #ffd700;
+            margin: 30px 0;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .play-button {
+            display: block;
+            margin: 40px auto 0;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #fff;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .play-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .lyrics {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ Мечты в Небесах ✨</h1>
+        <div class="author">Песня о надежде и свободе</div>
+
+        <div class="lyrics">
+            <div class="verse">
+                Поднимаюсь выше облаков,<br>
+                Где свобода без оков,<br>
+                Где мечты летят как птицы,<br>
+                И душа не знает границы.
+            </div>
+
+            <div class="chorus">
+                Мы живём, пока мечтаем,<br>
+                Звёзды в небе зажигаем,<br>
+                Каждый день — как новый шанс,<br>
+                Жизнь — это наш вечный танец!
+            </div>
+
+            <div class="verse">
+                Пусть дороги нелегки,<br>
+                Впереди маяки,<br>
+                Сердце бьётся в унисон,<br>
+                С каждым шагом новый сон.
+            </div>
+
+            <div class="chorus">
+                Мы живём, пока мечтаем,<br>
+                Звёзды в небе зажигаем,<br>
+                Каждый день — как новый шанс,<br>
+                Жизнь — это наш вечный танец!
+            </div>
+
+            <div class="verse">
+                И пускай грозы гремят,<br>
+                Наши души не спят,<br>
+                Вместе мы — непобедимы,<br>
+                Наши песни — несгибаемы.
+            </div>
+        </div>
+
+        <button class="play-button" onclick="playMusic()">🎵 Послушать мелодию</button>
+    </div>
+
+    <script>
+        let audioContext;
+        let isPlaying = false;
+
+        function playMusic() {
+            if (isPlaying) return;
+
+            const button = document.querySelector('.play-button');
+            button.textContent = '🎵 Играет...';
+            isPlaying = true;
+
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+            // Простая мелодия
+            const notes = [
+                { freq: 523.25, duration: 0.5 }, // C5
+                { freq: 587.33, duration: 0.5 }, // D5
+                { freq: 659.25, duration: 0.5 }, // E5
+                { freq: 698.46, duration: 0.5 }, // F5
+                { freq: 783.99, duration: 1 },   // G5
+                { freq: 698.46, duration: 0.5 }, // F5
+                { freq: 659.25, duration: 0.5 }, // E5
+                { freq: 587.33, duration: 1 },   // D5
+                { freq: 523.25, duration: 2 }    // C5
+            ];
+
+            let currentTime = audioContext.currentTime;
+
+            notes.forEach(note => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = note.freq;
+                oscillator.type = 'sine';
+
+                gainNode.gain.setValueAtTime(0.3, currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + note.duration);
+
+                oscillator.start(currentTime);
+                oscillator.stop(currentTime + note.duration);
+
+                currentTime += note.duration;
+            });
+
+            setTimeout(() => {
+                button.textContent = '🎵 Послушать мелодию';
+                isPlaying = false;
+            }, currentTime * 1000);
+        }
+    </script>
+</body>
+</html>
